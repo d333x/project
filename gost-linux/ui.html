@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>gost.gg linux checker x D3X · Проверка CS2</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23ff622f' fill-rule='evenodd' d='M3 37V19a17 17 0 0 1 34 0v18l-9-6-8 7-8-7zM9 15l9 4v4l-7-2zm22 0-9 4v4l7-2z'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:dark;--bg:#0e0f11;--panel:#17181b;--raise:#202126;--line:#2c2d32;--muted:#a3a4ad;--ink:#f6f5f4;--accent:#ff622f;--gold:#ffbf65;--mint:#68d8aa;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.45 Inter,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+button,summary{cursor:pointer}
+button{border:0;background:none;font-weight:600;padding:0;display:inline-flex;gap:10px;justify-content:center;align-items:center;transition:background .16s,color .16s,box-shadow .16s}
+button:hover{color:white}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+svg{width:20px;height:20px;flex-shrink:0;vertical-align:middle}
+h1,h2,h3,p{margin:0}
+[hidden]{display:none!important}
+.wrap{width:min(1120px,91%);margin:auto}
+header{border-bottom:1px solid var(--line);background:#121315}
+.bar,.brand,nav,.right,.row,.actions,.meta,.tagline,footer,.between,.attach,.end{display:flex;align-items:center}
+.bar{height:76px;justify-content:space-between}
+.brand{font-size:26px;font-weight:950;letter-spacing:-1.1px;font-style:italic;gap:0}
+.brand strong{color:var(--accent);font-weight:900}
+.brand svg{height:37px;width:42px;margin-right:10px}
+nav{height:100%;gap:34px}
+nav button{font-size:14px;position:relative;height:100%;color:var(--muted);gap:9px}
+nav button[aria-current]{color:var(--ink)}
+nav button[aria-current] svg{color:var(--accent)}
+nav button[aria-current]:after{content:"";height:2px;box-shadow:0 -4px 14px #ff5f2844;position:absolute;bottom:-1px;width:100%;background:var(--accent)}
+nav svg,.attach svg,footer svg{width:17px;height:17px}
+.right{gap:18px;justify-content:flex-end;min-width:176px}
+.system{font:13px var(--mono);display:flex;align-items:center;gap:10px;color:#d9dadf}
+.dot{width:7px;height:7px;border-radius:100%;background:var(--mint);box-shadow:0 0 0 4px #68d8aa12}
+.icon{color:var(--muted);padding:7px;border:1px solid #34353a;border-radius:8px}
+.icon svg{width:17px;height:17px}
+.icon:hover{background:#27282c}
+.hero{position:relative;display:flex;align-items:center;min-height:clamp(332px,39vh,405px);isolation:isolate;background:var(--bg)}
+.hero:after{content:"";position:absolute;z-index:-1;background:center right/contain no-repeat url(data:image/webp;base64,__DRAGON__);width:59%;aspect-ratio:2;right:0;top:50%;transform:translateY(-50%);mix-blend-mode:screen;mask-image:linear-gradient(to bottom,transparent,#000 5%,#000 84%,transparent),linear-gradient(to left,transparent,#000 8%);mask-composite:intersect;pointer-events:none}
+.intro{padding:38px 0 42px;z-index:1}
+.tagline{font:600 12px var(--mono);color:var(--accent);letter-spacing:1.55px;gap:12px}
+.tagline:before{content:"";width:26px;height:2px;background:var(--accent)}
+h1{font-size:clamp(44px,5vw,68px);line-height:1.08;letter-spacing:-.055em;font-weight:750;margin:15px 0 16px}
+h1 em{color:var(--accent);font-style:normal}
+.intro p,.desc{font-size:16px;line-height:1.6;color:#b1b2bb}
+.actions{gap:12px;flex-wrap:wrap}
+.intro .actions{margin-top:27px}
+.primary,.secondary{padding:0 23px;min-height:47px;font-size:15px;border-radius:9px}
+.primary{color:#160e0a;background:var(--accent);font-weight:700}
+.primary:hover{background:#ff794c;color:#100b0b;box-shadow:0 0 28px #ff5d291a}
+#begin{min-height:52px;padding:0 27px;font-size:16px}
+#begin svg{width:22px;height:22px}
+.secondary{background:var(--raise);border:1px solid #37383d}
+.secondary:hover{background:#303137}
+.grid{display:grid;grid-template-columns: .92fr 1.08fr;gap:22px}
+.panel{padding:24px 27px;background:var(--panel);border:1px solid var(--line);border-radius:16px;min-width:0}
+.panel h2,.panel h3{display:flex;align-items:center;gap:11px;font-size:19px;letter-spacing:-.45px;font-weight:650}
+.panel h2 svg,.panel h3 svg{color:var(--accent);width:21px;height:21px}
+.field{display:flex;align-items:center;justify-content:space-between;margin:21px 0 9px;font-size:14px;font-weight:500;gap:10px}
+small,.tiny{font-size:13px;color:var(--muted);font-weight:400}
+.segmented{background:#101113;border:1px solid var(--line);padding:4px;display:flex;border-radius:10px;gap:4px}
+.segmented button{flex:1;padding:10px;color:var(--muted);border-radius:7px;font-size:14px}
+.segmented svg{width:17px;height:17px}
+.segmented button[aria-pressed=true]{background:#35231f;color:#ff794d;box-shadow:inset 0 0 0 1px #8e442e}
+.segmented button[aria-pressed=false]:hover{background:#ffffff08;color:white}
+.input{position:relative}
+.input svg{position:absolute;left:15px;top:13px;color:#82848e;width:18px;height:18px}
+.input input{border:1px solid #323339;background:#101113;width:100%;height:45px;padding:0 18px 0 43px;border-radius:9px;font-size:14px}
+.input input::placeholder{color:#858790}
+.attach{gap:9px;margin-top:19px;min-height:26px;flex-wrap:wrap}
+.attach button{color:#c3c4cc;font-size:13px;font-weight:500}
+.attach button:hover{color:var(--accent)}
+.attach .help{margin-left:auto;color:var(--muted)}
+.between{justify-content:space-between;gap:12px}
+.counter{color:var(--muted);font:13px var(--mono)}
+details{border-bottom:1px solid var(--line)}
+details:last-child{border-bottom:0}
+summary{list-style:none;display:flex;align-items:center;gap:13px;color:#dadbe1;font-size:14px;min-height:43px;font-weight:500}
+summary::-webkit-details-marker{display:none}
+summary:hover{color:white}
+summary svg{width:18px;height:18px;color:#a6a8b2}
+summary svg:last-child{margin-left:auto;color:#8e909b;width:16px;height:16px}
+details[open] summary svg:last-child{transform:rotate(180deg)}
+details p{font-size:14px;margin:0 18px 14px 31px;line-height:1.55;color:var(--muted)}
+details.off summary,details.off summary svg{color:#737680}
+details.off span{font-size:12px;color:#9898a3}
+#scope{margin-top:12px}
+.scope-panel{padding-bottom:11px}
+footer{justify-content:space-between;gap:15px;color:#9798a1;font-size:13px;padding:24px 0 32px}
+footer span{display:inline-flex;align-items:center;gap:9px}
+footer span:last-child{font:12px var(--mono)}
+.sub{padding:45px 0 10px}
+.sub h1{font-size:44px;letter-spacing:-1.6px}
+.sub h2{margin-bottom:13px}
+.sub .panel{margin-top:18px}
+.sub .desc{max-width:780px}
+.sub .between{flex-wrap:wrap}
+.sub .actions{margin:15px 0}
+#report .meta{flex-wrap:wrap;gap:7px 22px;color:#bdbdc6;font:14px/1.6 var(--mono)}
+#report .panel{padding-block:20px}
+#report small{display:block;margin:6px 0 0 32px}
+#report .panel h3{font-size:17px}
+#report .ok svg{color:var(--mint)}
+#report .gap svg,.gap b,#report .unverified svg,#running .gap{color:var(--gold)}
+#scope summary{min-height:37px}
+#localData{border:1px solid var(--line);border-radius:12px;padding:8px 18px;margin-top:18px}
+#localData summary{color:#ffb48e}
+#localBody p{margin:8px 0;font:13px/1.55 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+#localBody h3{margin:18px 0 6px;font-size:15px}
+#coverage,.modeHint{margin-top:13px;color:#c9cbd1;font-size:14px;line-height:1.55}
+.modeHint{font-size:13px;color:var(--muted)}
+#running .row{flex-wrap:wrap}
+#running .row small{width:100%;margin-left:32px}
+#live{color:var(--accent);margin-bottom:8px}
+.segmented button{padding-inline:6px;white-space:nowrap;gap:6px}
+@media(max-width:420px){.segmented svg{display:none}.segmented button{font-size:13px}}
+#report .review svg,.review b{color:#ff8051}
+.row{gap:12px;align-items:baseline;color:#d1d2db;font-size:14px;margin:12px 0 0 32px}
+.row b{min-width:84px;font:600 12px var(--mono)}
+.info b{color:var(--muted)}
+#digest{margin-top:18px}
+#digest p{font:13px/1.7 var(--mono);overflow-wrap:anywhere;white-space:pre-wrap}
+.notice{color:var(--gold);margin:14px 0;font-size:14px}
+.back{color:var(--muted);margin:20px 0 6px}
+#faq details p{margin-left:0;max-width:800px}
+#faq summary{font-size:16px;min-height:56px}
+#running{max-width:700px;margin:20px auto}
+#running .row{margin:16px 0;align-items:center}
+#running .passed{color:var(--mint)}
+#running .active{color:var(--accent)}
+progress{width:100%;height:7px;accent-color:var(--accent)}
+dialog{background:var(--panel);color:var(--ink);border:1px solid #34363c;border-radius:16px;padding:27px;width:min(460px,92%)}
+dialog::backdrop{background:#050506bf;backdrop-filter:blur(4px)}
+dialog p{margin:15px 0;color:#c2c2cc}
+dialog .actions{margin-top:22px}
+dialog .primary{flex:1}
+#demo{background:#462e1f;color:#ffd299;padding:9px;text-align:center;font-size:14px}
+@media(max-width:980px){
+ .wrap{width:92%}.hero:after{width:57%}.intro p{font-size:14px}.panel{padding:20px}.grid{gap:14px}
+ .field{margin-top:18px}.attach{margin-top:14px}.right{min-width:auto}nav{gap:20px}
+ .system{max-width:134px}.brand{font-size:19px}.brand svg{margin-right:5px;width:35px}
+}
+@media(max-width:800px){
+ .bar{flex-wrap:wrap;height:auto;padding-top:13px}.right{order:1}nav{order:2;width:100%;height:49px;justify-content:space-around;gap:4px}
+ .hero{min-height:300px}.hero:after{width:51%}.intro p{max-width:min(335px,46vw)}.intro p br{display:none}
+ h1{font-size:40px}.grid{grid-template-columns:1fr}.attach{margin-top:18px}footer{align-items:flex-start}
+ .intro{padding-block:26px}.scope-panel{padding-bottom:12px}.row,#report small{margin-left:0}
+ .row{flex-wrap:wrap;gap:5px}#report .row{display:block}.row b{margin-right:8px}
+}
+@media(max-width:610px){
+ .hero{padding-top:min(49vw,226px)}.hero:after{width:min(100%,460px);top:9px;right:50%;transform:translateX(50%);background-position:center}
+ .intro{padding:14px 0 25px;width:100%}.tagline{font-size:10px}h1{font-size:clamp(34px,10.5vw,52px);margin:11px 0 12px}
+ .intro .actions{margin-top:19px}#begin{width:100%}.intro p{max-width:none}.system{font-size:12px}.right{gap:11px}
+ nav button{font-size:13px;gap:6px}.brand{font-size:17px}.brand svg{width:30px}
+ .sub{padding-top:27px}.sub h1{font-size:33px}.panel{padding:18px}
+ .field{font-size:13px}small,.tiny{font-size:12px}summary{font-size:13px;gap:9px;min-height:46px}
+ details.off span{display:none}footer{font-size:12px}footer span:last-child{white-space:nowrap}
+ .primary,.secondary{font-size:14px;padding:0 15px}.desc{font-size:14px}
+}
+</style>
+</head>
+<body>
+<div id="demo" hidden>Демонстрация интерфейса · Пример данных, компьютер не проверяется</div>
+<header><div class="wrap bar">
+<button class="brand" data-go="home" aria-label="gost.gg linux checker x D3X — на главную"><svg viewBox="0 0 40 40" fill="#ff622f" aria-hidden="true"><path fill-rule="evenodd" d="M3 37V19a17 17 0 0 1 34 0v18l-9-6-8 7-8-7zM9 15l9 4v4l-7-2zm22 0-9 4v4l7-2z"/></svg>gost<strong>.gg</strong></button>
+<nav aria-label="Разделы"><button data-go="home" aria-current="page"><i data-icon="scan"></i>Проверка</button>
+<button data-go="report"><i data-icon="file"></i>Отчёт</button>
+<button data-go="faq"><i data-icon="book"></i>Справка</button></nav>
+<div class="right"><span class="system"><b class="dot"></b><span id="system"></span></span><button class="icon" id="exit" title="Завершить сеанс" aria-label="Завершить сеанс"><i data-icon="power"></i></button></div>
+</div></header>
+<main class="wrap">
+<section id="home">
+<div class="hero"><div class="intro">
+<div class="tagline">LINUX CHECKER x D3X</div>
+<h1>Проверка <em>CS2</em></h1>
+<p>Оставьте CS2 в главном меню для полной проверки. <br>Поиск скриптов доступен и без запущенной игры.</p>
+<div class="actions"><button id="begin" class="primary"><i data-icon="scan"></i>Начать проверку</button></div>
+</div></div>
+<div class="grid">
+<section class="panel">
+<h2><i data-icon="settings"></i>Параметры</h2>
+<div class="field" id="mode-label">Режим проверки</div>
+<div class="segmented" role="group" aria-labelledby="mode-label">
+<button id="full" aria-pressed="true"><i data-icon="shield"></i>Полная</button>
+<button id="offline" aria-pressed="false"><i data-icon="folder"></i>Без CS2</button>
+<button id="quick" aria-pressed="false"><i data-icon="zap"></i>Быстрая</button>
+</div>
+<p class="modeHint" id="modeHint"></p>
+<label class="field" for="code">Код проверки <small>Необязательно</small></label>
+<div class="input"><i data-icon="hash"></i><input id="code" maxlength="24" autocomplete="off" spellcheck="false" placeholder="Введите код от администратора"></div>
+<div class="attach" id="upload">
+<input hidden type="file" id="reference" accept=".json,application/json">
+<button id="add"><i data-icon="attach"></i>Добавить эталон JSON</button>
+<button class="help" id="why" title="Что такое эталон?" aria-label="Что такое эталон?"><i data-icon="help"></i></button>
+</div>
+<p class="notice" role="alert" id="warning" hidden></p>
+</section>
+<section class="panel scope-panel">
+<div class="between"><h2><i data-icon="layers"></i>Что проверяем</h2><span class="counter" id="count"></span></div>
+<div id="scope"></div>
+</section>
+</div>
+</section>
+<section id="running" class="sub" hidden aria-live="polite">
+<div class="tagline">gost.gg linux checker x D3X</div><h1>Идёт проверка</h1>
+<p class="desc">Оставьте терминал открытым до появления отчёта.</p>
+<div class="panel"><p id="live"></p><progress id="progress"></progress><div id="steps"></div></div>
+</section>
+<section id="report" class="sub" hidden>
+<div class="tagline">ОТЧЁТ · CS2</div>
+<div id="empty"><h1>Пока нет отчёта</h1>
+<p class="desc">Здесь появится результат последней проверки за этот сеанс.</p>
+<div class="actions"><button class="primary" data-go="home">К проверке</button></div></div>
+<div id="result" hidden>
+<div class="between"><h1 id="verdict"></h1><div class="actions">
+<button class="primary" id="txt"><i data-icon="download"></i>Скачать TXT</button>
+<button class="secondary" id="json"><i data-icon="download"></i>JSON</button></div></div>
+<div class="meta" id="meta"></div>
+<p id="coverage"></p>
+<p class="notice" id="totals"></p>
+<p class="tiny" id="caution"></p>
+<details id="localData" hidden><summary><i data-icon="lock"></i>Показать имена и даты на этом ПК<i data-icon="down"></i></summary>
+<p class="notice">Содержимое видно при демонстрации экрана. В TXT и JSON этих списков нет.</p><div id="localBody"></div></details>
+<div id="findings"></div>
+<details id="digest"><summary>SHA-256 файлов игры<i data-icon="down"></i></summary><p></p></details>
+<button class="back" data-go="home"><i data-icon="repeat"></i>Новая проверка</button>
+</div></section>
+<section id="faq" class="sub" hidden>
+<div class="tagline">gost.gg linux checker x D3X</div><h1>Справка</h1>
+<p class="desc">Проверяйте CS2 вместе с администратором во время демонстрации экрана. Оставьте терминал открытым до завершения сеанса.</p>
+<div class="panel">
+<details open><summary>Как пройти проверку?<i data-icon="down"></i></summary>
+<p>Для истории, скриптов и пакетов выберите «Без CS2». Быстрый режим читает только данные процессов. Полный объединяет их и проверяет установку игры. Если администратор дал код, введите его до старта. Код помогает отличать сеансы, подлинность отчёта он не гарантирует.</p></details>
+<details><summary>Какие данные видит чекер?<i data-icon="down"></i></summary>
+<p>Полная проверка читает имена процессов, данные CS2 из /proc, файлы Steam и игры, включая конфиги профилей. В полной проверке и режиме «Без CS2» анализируются сохранённая история Bash, Zsh, Fish и Python, пакеты, скрипты и программы в загрузках, на рабочем столе, в папках скриптов, скрытых и временных каталогах. До 512 КиБ каждого файла. Список имён доступен только на этом ПК. Команды не выполняются. Перед отправкой просмотрите отчёт.</p></details>
+<details><summary>Когда запускался скрипт?<i data-icon="down"></i></summary><p>В локальных деталях показаны до 10 последних распознанных команд на источник и 15 недавно изменённых скриптов. Дата команды есть только в некоторых журналах. Команда могла не выполниться, а время изменения файла ничего не говорит о запуске. История открытой оболочки может ещё не попасть на диск.</p></details>
+<details id="refHelp"><summary>Что такое эталон JSON?<i data-icon="down"></i></summary>
+<p>Это полный JSON-отчёт gost.gg с проверенного ПК на Linux с той же сборкой CS2. Без него чекер покажет хеши, но не сможет сравнить файлы. Версия 1.1 проверяет также дополнительные библиотеки .so. Старый эталон покрывает только четыре основных файла.</p></details>
+<details><summary>Что означают совпадения и пропуски?<i data-icon="down"></i></summary>
+<p>Изучите каждое совпадение вручную. Возможны одинаковые имена, легальные оверлеи, тренировочные конфиги или обновление игры. Пропуск означает, что данных не хватило. Отсутствие совпадений не гарантирует честную игру. Этих результатов недостаточно для автоматической блокировки.</p></details>
+<details><summary>Что делать, если CS2 не найдена?<i data-icon="down"></i></summary>
+<p>Запустите чекер в обычном терминале Linux под тем же пользователем, что и нативную CS2. Оставьте игру открытой. Если Steam установлен нестандартно, добавьте аргумент --game-dir "/путь/к/Counter-Strike Global Offensive". Ограничения /proc или изоляция Flatpak могут закрыть часть данных. Не отключайте защиту системы и не используйте sudo.</p></details>
+<details><summary>Как завершить сеанс?<i data-icon="down"></i></summary>
+<p>Нажмите кнопку питания вверху или Ctrl+C в терминале. Локальный сервер также завершится через 30 минут без запросов. Закрытие вкладки само по себе не останавливает сервер. Скачанные отчёты остаются у вас.</p></details>
+</div><button class="back" data-go="home">Вернуться к проверке</button></section>
+<section class="sub" id="closed" hidden><h1>Сеанс завершён</h1><p class="desc">Можете закрыть эту вкладку.</p></section>
+<footer><span><i data-icon="lock"></i>Только чтение · Данные остаются на вашем устройстве</span><span id="version"></span></footer>
+</main>
+<dialog id="modal" aria-labelledby="modalHead"><h2 id="modalHead"></h2><p id="modalBody"></p><div class="actions"><button id="cancel" class="secondary">Отмена</button><button id="confirm" class="primary">Продолжить</button></div></dialog>
+<script>
+"use strict";
+const boot=__BOOT__;
+const icons={
+scan:'M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3M3 12h18',
+file:'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 12h8m-8 4h6',
+book:'M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15',
+power:'M12 2v10m-6-7a9 9 0 1 0 12 0',
+settings:'M3 6h4m4 0h10M3 12h10m4 0h4M3 18h3m4 0h11M7 6a2 2 0 1 0 4 0 2 2 0 1 0-4 0M13 12a2 2 0 1 0 4 0 2 2 0 1 0-4 0M6 18a2 2 0 1 0 4 0 2 2 0 1 0-4 0',
+layers:'M12 2 2 7l10 5 10-5zM2 12l10 5 10-5M2 17l10 5 10-5',
+shield:'M12 2 3.5 5.5V11q0 7 8.5 11 8.5-4 8.5-11V5.5zM8.5 12l2.5 2.5 4.5-5',
+zap:'M13.5 2 3 14h8l-.5 8L21 10h-8z',hash:'M10 3 6 21M18 3l-4 18M4 9h17M3 15h17',
+attach:'M20 11 11 20a6 6 0 1 1-8-9l8-8a4.5 4.5 0 0 1 6.4 6.3l-8.3 8a2.3 2.3 0 1 1-3.2-3.2L14 6',
+help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 4 3q-1 .4-1 2m0 3h.01',
+cpu:'M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3',
+terminal:'M3 5h18v14H3zM7 9l3 3-3 3m6 0h4',
+box:'M12 2 3 7v10l9 5 9-5V7zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5',
+folder:'M3 5a2 2 0 0 1 2-2h5l3 4h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z',
+down:'M6 9l6 6 6-6',lock:'M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3m-4 5v2',
+download:'M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5',repeat:'M3 4v6h6M3 10a9 9 0 1 1 1 7',
+ok:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M7 12l3 3 7-7',
+gap:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M8 12h8',
+review:'M12 2 1 21h22zM12 9v5m0 3h.01',remove:'M6 6l12 12M6 18 18 6'
+};
+const $=id=>document.getElementById(id);
+function element(tag,text,cls){
+ const el=document.createElement(tag);
+ if(text!=null)el.textContent=text;
+ if(cls)el.className=cls;
+ return el;
+}
+function icon(name){
+ const ns="http://www.w3.org/2000/svg",s=document.createElementNS(ns,"svg"),p=document.createElementNS(ns,"path");
+ for(const [k,v] of Object.entries({viewBox:"0 0 24 24",fill:"none",stroke:"currentColor","stroke-linecap":"round","stroke-linejoin":"round","stroke-width":1.8,"aria-hidden":true}))s.setAttribute(k,v);
+ p.setAttribute("d",icons[name]);s.append(p);return s;
+}
+document.querySelectorAll("i[data-icon]").forEach(i=>i.replaceWith(icon(i.dataset.icon)));
+$("system").textContent=boot.system;
+$("version").textContent="D3X / v"+boot.version;
+$("demo").hidden=!boot.preview;
+const scopeIcons=["cpu","terminal","box","folder","shield","settings","terminal","file","box"];
+let mode="full",reference=null,phase="ready",last=null,action=null;
+boot.checks.forEach(([title,desc],i)=>{
+ const detail=element("details"),sum=element("summary");
+ sum.append(icon(scopeIcons[i]),title,element("span","Пропуск"),icon("down"));
+ detail.append(sum,element("p",desc));$("scope").append(detail);
+});
+function setMode(m){
+ mode=m;
+ const stages=boot.stages[m];
+ for(const key in boot.modes)$(key).setAttribute("aria-pressed",m===key);
+ $("count").textContent=stages.length+" / "+boot.checks.length;
+ $("upload").hidden=m!=="full";
+ $("modeHint").textContent={quick:"Только процессы и запущенная CS2. Без чтения истории.",offline:"История команд, скрипты и пакеты. Steam и CS2 можно закрыть.",full:"Запущенная игра, файлы CS2, история команд, скрипты и пакеты. Сверка SHA-256 возможна с эталоном."}[m];
+ Array.from($("scope").children).forEach((el,i)=>{
+  el.hidden=!stages.includes(i);el.querySelector("span").hidden=true;
+ });
+ warn("");
+}
+setMode(mode);
+$("full").onclick=()=>setMode("full");
+$("offline").onclick=()=>setMode("offline");
+$("quick").onclick=()=>setMode("quick");
+function go(page){
+ if(phase==="closed")page="closed";
+ if(phase==="running"&&(page==="home"||page==="report"))page="running";
+ for(const id of ["home","running","report","faq","closed"])$(id).hidden=id!==page;
+ document.querySelectorAll("nav button").forEach(el=>{
+  if(el.dataset.go===(page==="running"?"home":page))el.setAttribute("aria-current","page");
+  else el.removeAttribute("aria-current");
+ });
+ window.scrollTo(0,0);
+}
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
+$("why").onclick=()=>{go("faq");$("refHelp").open=true;$("refHelp").scrollIntoView({block:"center"})};
+function warn(msg){$("warning").hidden=!msg;$("warning").textContent=msg}
+$("code").oninput=()=>warn("");
+$("add").onclick=()=>{
+ if(!reference){$("reference").click();return}
+ reference=null;$("add").replaceChildren(icon("attach"),"Добавить эталон JSON");warn("");
+};
+$("reference").onchange=async e=>{
+ const file=e.target.files[0];e.target.value="";
+ if(!file)return;
+ try{
+  if(file.size>2*1024*1024)throw Error();
+  const r=JSON.parse(await file.text());
+  if(r.demo!==false||!["gost.gg/1","ghost.gg/1"].includes(r.format)||r.mode!=="full"||typeof r.build!=="string"||!/^[0-9]{1,15}$/.test(r.build)||Object.keys(r.hashes).length!==4)throw Error();
+  reference={format:r.format,demo:r.demo,mode:r.mode,build:r.build,hashes:r.hashes,modules:r.modules,inventory_complete:r.inventory_complete};
+  $("add").replaceChildren(icon("remove"),"Убрать эталон · "+r.build);warn("");
+ }catch{warn("Выберите полный JSON-отчёт gost.gg со сборкой и четырьмя хешами.")}
+};
+function confirmAction(title,text,label,callback){
+ $("modalHead").textContent=title;$("modalBody").textContent=text;
+ $("confirm").textContent=label;$("cancel").hidden=!callback;action=callback;$("modal").showModal();
+}
+$("cancel").onclick=()=>$("modal").close();
+$("confirm").onclick=()=>{$("modal").close();if(action)action()};
+async function api(path,body={}){
+ const response=await fetch(path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+ if(!response.ok)throw Error((await response.json()).message||"Сбой запроса");
+ return response.json();
+}
+
+function render(state){
+ const r=state.report;
+ $("empty").hidden=true;$("result").hidden=false;
+ $("verdict").textContent=r.verdict;
+ $("coverage").textContent=r.scope;
+ const meta=[r.system,boot.modes[r.mode],"Сеанс "+r.session,"Код "+(r.code||"—"),new Date(r.utc).toLocaleString("ru-RU"),r.elapsed_ms+" мс"];
+ $("meta").replaceChildren(...meta.map(v=>element("span",v)));
+ $("totals").textContent="Для разбора — "+r.reviews+"   ·   Неполных разделов — "+r.incomplete+" из "+r.sections.length;
+ $("caution").textContent=r.caution;
+ $("findings").replaceChildren();
+ $("localBody").replaceChildren();$("localData").open=false;
+ for(const [key,title] of Object.entries(boot.labels)){
+  const rows=state.local?.[key];
+  if(rows?.length)$("localBody").append(element("h3",title),element("p",rows.join("\n")));
+ }
+ $("localData").hidden=!$("localBody").childElementCount;
+ const labels={review:"Разобрать",gap:"Пропуск",info:"Справка"};
+ r.sections.forEach(sec=>{
+  const type=sec.status;
+  const article=element("article",null,"panel "+type),title=element("h3");
+  title.append(icon(type==="unverified"?"help":type),sec.title);article.append(title,element("small",sec.summary+" · "+sec.elapsed_ms+" мс"));
+  for(const entry of sec.items){
+   const line=element("div",null,"row "+entry.level);
+   line.append(element("b",labels[entry.level]),entry.text);
+   article.append(line);
+  }
+  $("findings").append(article);
+ });
+ $("digest").hidden=!Object.keys(r.hashes).length;$("digest").open=false;
+ $("digest").querySelector("p").textContent=Object.entries(r.hashes).map(([k,v])=>k+"\n"+v).join("\n\n");
+}
+function save(ext){
+ const r=last.report,txt=ext==="txt";
+ const data=txt?last.text:JSON.stringify(r,null,2);
+ const blob=new Blob([data],{type:txt?"text/plain;charset=utf-8":"application/json"});
+ const link=element("a");link.href=URL.createObjectURL(blob);
+ link.download=(r.demo?"demo-":"")+"gost-"+r.session+"."+ext;
+ link.click();setTimeout(()=>URL.revokeObjectURL(link.href),10000);
+}
+$("txt").onclick=()=>save("txt");$("json").onclick=()=>save("json");
+function handle(state){
+ if(phase==="closed")return;
+ phase=state.phase;
+ if(phase==="running"){
+  if($("faq").hidden&&$("running").hidden)go("running");
+  const stages=boot.stages[state.mode], count=stages.length;
+  $("live").textContent=state.detail||"Начало проверки";
+  $("progress").max=count;$("progress").value=state.index;
+  $("steps").replaceChildren(...stages.map((k,i)=>{
+    const done=state.completed?.[i];
+    const line=element("div",null,"row "+(done?(done.status==="ok"?"passed":"gap"):i===state.index?"active":""));
+    line.append(icon(done?(done.status==="unverified"?"help":done.status):scopeIcons[k]),boot.checks[k][0]);
+    if(done)line.append(element("small",done.summary));return line;
+  }));
+  setTimeout(()=>call("state"),300);
+ }else if(phase==="done"){
+  last=state;render(last);go("report");
+ }else if(phase==="closed"){
+  go("closed");$("exit").disabled=true;$("system").textContent="Отключено";
+  document.querySelector(".dot").style.background="#74777e";
+  $("findings").replaceChildren();$("localBody").replaceChildren();$("digest").querySelector("p").textContent="";
+  last=null;reference=null;
+ }else if(phase==="error")throw Error(state.message);
+}
+async function call(path,body){
+ if(phase==="closed")return;
+ try{handle(await api(path,body))}
+ catch(err){
+  if(phase==="closed")return;
+  phase="error";go("home");
+  const message=err instanceof TypeError||err instanceof SyntaxError?"Локальный сервер недоступен. Проверьте терминал и запустите чекер заново.":err.message;
+  confirmAction("Проверка недоступна",message,"Понятно",null);
+ }
+}
+$("begin").onclick=()=>{
+ const code=$("code").value.trim();
+ if(!/^[A-Za-z0-9_-]{0,24}$/.test(code)){
+  warn("Используйте латинские буквы, цифры, дефис или подчёркивание.");$("code").focus();return;
+ }
+ const full=mode==="full";
+ const body={mode,code,extended:mode!=="quick",reference:full?reference:null};
+ let msg=mode==="offline"?"":"Чекер прочитает имена ваших процессов и данные CS2"+(full?", игровые файлы и конфиги профилей Steam. ":". ");
+ if(body.extended)msg+="Будут прочитаны история команд Bash, Zsh, Fish и Python, списки пакетов, скрипты и программы в загрузках, на рабочем столе, в папках скриптов, скрытых и временных каталогах. "+(boot.extra?"Дополнительных папок — "+boot.extra+". ":"")+"Имена и даты можно раскрыть локально. ";
+ msg+="Автоматической отправки данных нет.";
+ confirmAction(boot.modes[mode],boot.preview?"Это демонстрация. Будет показан пример отчёта.":msg,boot.preview?"Показать пример":"Разрешить и начать",()=>call("start",body));
+};
+$("exit").onclick=()=>confirmAction("Завершить сеанс?","Несохранённый отчёт станет недоступен. Локальный сервер остановится.","Завершить",()=>call("quit"));
+call("state");
+</script>
+</body>
+</html>
